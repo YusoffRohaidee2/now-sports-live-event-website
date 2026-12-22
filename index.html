@@ -147,7 +147,7 @@
 
             <div class="p-5 md:p-7 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative z-10">
                 <div class="flex flex-col sm:flex-row sm:items-center gap-4 md:gap-5">
-                    <!-- ROSHN Saudi Pro League Logo (Black Background for White Logo) -->
+                    <!-- ROSHN Saudi Pro League Logo -->
                     <div class="w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-black p-2.5 flex items-center justify-center shadow-xl border-2 border-emerald-400/50 shrink-0 overflow-hidden">
                         <img src="https://www.fcratings.com/assets/images/leagues/350.png" 
                              alt="ROSHN Saudi Pro League Logo" 
@@ -157,16 +157,16 @@
 
                     <div>
                         <div class="inline-flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold px-3 py-1 rounded-lg mb-2.5">
-                            <i class="fas fa-trophy text-yellow-400"></i> ROSHN SAUDI PRO LEAGUE
+                            <i class="fas fa-trophy text-yellow-400"></i> SAUDI SUPER CUP & ROSHN SPL
                         </div>
                         <h1 class="font-display text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-wide hero-gradient-text mb-1">
                             SPL Watch
                         </h1>
                         <p class="text-emerald-300 text-sm sm:text-base font-bold tracking-wide mb-2">
-                            Saudi Pro League Watch
+                            Saudi Super Cup & Pro League Watch
                         </p>
                         <p class="text-gray-300 text-xs sm:text-sm font-medium flex flex-wrap items-center gap-2">
-                            <span><i class="fas fa-satellite-dish text-emerald-400 mr-1"></i> Official Thmanyah & Fox Sports Feeds</span>
+                            <span><i class="fas fa-satellite-dish text-emerald-400 mr-1"></i> Canal GOAT, KTV Sport & Thamanya Feeds</span>
                             <span class="text-gray-500">•</span>
                             <span class="text-yellow-400 font-semibold"><i class="far fa-clock mr-1"></i> All Times in GMT+8 (Malaysia Time)</span>
                         </p>
@@ -182,7 +182,7 @@
                         <span id="status-channel" class="text-gray-300 bg-gray-800 px-2 py-0.5 rounded">Loading...</span>
                     </div>
                     <div id="status-match-title" class="text-base md:text-lg font-extrabold text-white mb-1">
-                        Checking SPL Schedule...
+                        Checking Schedule...
                     </div>
                     <div class="flex items-center justify-between text-xs text-gray-400">
                         <span id="status-match-time">--</span>
@@ -210,7 +210,7 @@
                             <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
                         </span>
                         <h2 class="text-sm sm:text-base font-bold text-gray-200">
-                            Now Playing: <span id="now-playing-label" class="text-emerald-400 font-extrabold">Thmanyah 1</span>
+                            Now Playing: <span id="now-playing-label" class="text-emerald-400 font-extrabold">Canal GOAT</span>
                         </h2>
                     </div>
                     <span id="stream-quality-badge" class="text-[11px] font-semibold bg-gray-800 text-gray-300 border border-gray-700 px-2.5 py-1 rounded-md">
@@ -221,7 +221,7 @@
                 <!-- 16:9 Responsive Video.js Container -->
                 <div class="aspect-video w-full mb-4 rounded-xl overflow-hidden border border-gray-800 bg-black shadow-inner relative">
                     <video id="main-player" class="video-js vjs-big-play-centered" controls autoplay muted playsinline preload="auto">
-                        <source src="https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/sa/thamanya/thamanya_1hevc/index.m3u8" type="application/x-mpegURL">
+                        <source src="https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/12b1b2de9b3b40389cdb65c61e899848/playlist.m3u8" type="application/x-mpegURL">
                         Your browser does not support HLS video playback.
                     </video>
                 </div>
@@ -237,7 +237,7 @@
                 <!-- Channel Switcher Header -->
                 <div class="flex items-center justify-between mb-2.5">
                     <span class="text-xs font-bold uppercase tracking-wider text-gray-400">
-                        <i class="fas fa-tv text-emerald-400 mr-1.5"></i> Select Broadcast Channel (<span id="channel-count-label">10</span> Feeds)
+                        <i class="fas fa-tv text-emerald-400 mr-1.5"></i> Select Broadcast Channel (<span id="channel-count-label">8</span> Feeds)
                     </span>
                     <button onclick="reloadCurrentStream()" class="text-xs text-gray-400 hover:text-emerald-400 transition flex items-center gap-1 cursor-pointer">
                         <i class="fas fa-rotate-right"></i> Refresh Stream
@@ -254,10 +254,10 @@
             <section class="glass-panel p-4 md:p-5 rounded-2xl lg:col-span-5 border border-white/10 shadow-2xl flex flex-col">
                 <div class="flex items-center justify-between mb-3 pb-3 border-b border-gray-800">
                     <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-                        <i class="far fa-calendar-alt text-yellow-400"></i> SPL TV & Match Schedule
+                        <i class="far fa-calendar-alt text-yellow-400"></i> TV & Match Schedule
                     </h2>
                     <span id="match-count-badge" class="text-[11px] font-semibold text-gray-400 bg-gray-900 px-2.5 py-1 rounded-full border border-gray-800">
-                        Saudi Pro League
+                        All Matches
                     </span>
                 </div>
 
@@ -288,179 +288,146 @@
     </footer>
 
     <script>
-        // Channel Streams Configuration
+        // Updated Channel Streams Configuration
         const CHANNELS = {
-            "Thmanyah 1": {
-                name: "Thmanyah 1",
-                subtitle: "ROSHN Saudi Pro League HD",
-                url: "https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/sa/thamanya/thamanya_1hevc/index.m3u8"
+            "Canal GOAT": {
+                name: "Canal GOAT",
+                subtitle: "Saudi Super Cup & Sports HD",
+                url: "https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/12b1b2de9b3b40389cdb65c61e899848/playlist.m3u8"
             },
-            "Thmanyah 2": {
-                name: "Thmanyah 2",
-                subtitle: "ROSHN Saudi Pro League HD",
-                url: "https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/sa/thamanya/thamanya_2hevc/index.m3u8"
+            "KTV Sport": {
+                name: "KTV Sport",
+                subtitle: "Kuwait Sports Broadcast",
+                url: "https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8"
             },
-            "Thmanyah 3": {
-                name: "Thmanyah 3",
-                subtitle: "ROSHN Saudi Pro League HD",
-                url: "https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ar/sa/thamanya/thamanya_3hevc/index.m3u8"
+            "Thamanya 1 HEVC": {
+                name: "Thamanya 1 HEVC",
+                subtitle: "ROSHN Saudi Pro League HEVC",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://edge02.cdn.omxx.net/live/ar/sa/thamanya/thamanya_1hevc/index.m3u8"
             },
-            "Fox Sports 2": {
-                name: "Fox Sports 2",
-                subtitle: "International SPL Broadcast",
-                url: "https://tvsen7.aynascope.net/foxsports2/index.m3u8"
+            "Thamanya 2 HEVC": {
+                name: "Thamanya 2 HEVC",
+                subtitle: "ROSHN Saudi Pro League HEVC",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://edge02.cdn.omxx.net/live/ar/sa/thamanya/thamanya_2hevc/index.m3u8"
             },
-            "Alwan Arriyaidiya 1": {
-                name: "Alwan Arriyaidiya 1",
-                subtitle: "Sports Live Feed HD",
-                url: "https://183.giatvcdn.com/giatv/giatv-avasporttestkrdtv4/avasporttestkrdtv4/chunks.m3u8"
+            "Thamanya 3 HEVC": {
+                name: "Thamanya 3 HEVC",
+                subtitle: "ROSHN Saudi Pro League HEVC",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://edge02.cdn.omxx.net/live/ar/sa/thamanya/thamanya_3hevc/index.m3u8"
             },
             "NRT Sport": {
                 name: "NRT Sport",
-                subtitle: "Kurdish Sports Broadcast",
-                url: "https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ku/ku/unit/nrt_sport/index.m3u8"
+                subtitle: "Sports Live Feed",
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://edge02.cdn.omxx.net/live/ku/ku/unit/nrt_sport/index.m3u8"
             },
             "Falcone 1": {
                 name: "Falcone 1",
                 subtitle: "Sports Live Feed 1",
-                url: "https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ku/ku/unit/falcone_1/index.m3u8"
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://edge02.cdn.omxx.net/live/ku/ku/unit/falcone_1/index.m3u8"
             },
             "Falcone 2": {
                 name: "Falcone 2",
                 subtitle: "Sports Live Feed 2",
-                url: "https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ku/ku/unit/falcone_2/index.m3u8"
-            },
-            "Aso Sport": {
-                name: "Aso Sport",
-                subtitle: "Sports Live Feed",
-                url: "https://ameditv.ai.studio/api/proxy?url=http://fgadsfadsfadsfdsf.servequake.com/live/ku/ku/unit/aso_sport/index.m3u8"
-            },
-            "Al-Fajer TV": {
-                name: "Al-Fajer TV",
-                subtitle: "Sports & Live Events",
-                url: "https://ameditv.ai.studio/api/proxy?url=https://edge22.358598.ir.cdn.ir/hls2/ozfest.m3u8"
+                url: "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=http://edge02.cdn.omxx.net/live/ku/ku/unit/falcone_2/index.m3u8"
             }
         };
 
-        // Helper to build Roshn Saudi Pro League fixtures cleanly
         const BIG_CLUBS = ["Al Hilal", "Al Nassr", "Al Ittihad", "Al-Ahli"];
-        const RAW_SPL_FIXTURES = [
-            // Thursday, 3 December 2026
-            ["Thursday, 3 December 2026", "22:40", "2026-12-03T22:40:00+08:00", "Al Shabab", "Al Ittifaq", "Thmanyah 1", "Thmanyah", null],
-            ["Thursday, 3 December 2026", "22:45", "2026-12-03T22:45:00+08:00", "Al Taawon", "Abha", "Thmanyah 2", "Thmanyah", null],
-            // Friday, 4 December 2026
-            ["Friday, 4 December 2026", "01:30", "2026-12-04T01:30:00+08:00", "Al Hilal", "Diriyah", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 4 December 2026", "20:40", "2026-12-04T20:40:00+08:00", "NEOM", "Al Kholood", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 4 December 2026", "20:55", "2026-12-04T20:55:00+08:00", "Al Khaleej", "Al Ittihad", "Thmanyah 2", "Thmanyah", null],
-            ["Friday, 4 December 2026", "23:15", "2026-12-04T23:15:00+08:00", "Al-Ahli", "Al Faisaly", "Thmanyah 1", "Thmanyah", null],
-            // Saturday, 5 December 2026
-            ["Saturday, 5 December 2026", "01:30", "2026-12-05T01:30:00+08:00", "Al Nassr", "Al Quadisiya", "Thmanyah 1", "Thmanyah", null],
-            ["Saturday, 5 December 2026", "20:15", "2026-12-05T20:15:00+08:00", "Al-Fayha", "Al Fateh", "Thmanyah 1", "Thmanyah", null],
-            ["Saturday, 5 December 2026", "22:40", "2026-12-05T22:40:00+08:00", "Al Riyadh", "Al Hazm", "Thmanyah 2", "Thmanyah", null],
-            // Monday, 7 December 2026
-            ["Monday, 7 December 2026", "21:40", "2026-12-07T21:40:00+08:00", "Abha", "Al Kholood", "Thmanyah 1", "Thmanyah", null],
-            // Thursday, 10 December 2026
-            ["Thursday, 10 December 2026", "20:30", "2026-12-10T20:30:00+08:00", "Abha", "Al Riyadh", "Thmanyah 1", "Thmanyah", null],
-            ["Thursday, 10 December 2026", "22:45", "2026-12-10T22:45:00+08:00", "Al Faisaly", "Al Khaleej", "Thmanyah 2", "Thmanyah", null],
-            // Friday, 11 December 2026
-            ["Friday, 11 December 2026", "01:30", "2026-12-11T01:30:00+08:00", "Diriyah", "Al-Fayha", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 11 December 2026", "19:40", "2026-12-11T19:40:00+08:00", "Al Quadisiya", "Al Fateh", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 11 December 2026", "22:50", "2026-12-11T22:50:00+08:00", "Al Kholood", "Al Hilal", "Thmanyah 2", "Thmanyah", "Fox Sports 2"],
-            // Saturday, 12 December 2026
-            ["Saturday, 12 December 2026", "01:30", "2026-12-12T01:30:00+08:00", "Al Ittihad", "Al-Ahli", "Thmanyah 1", "Thmanyah", null],
-            ["Saturday, 12 December 2026", "20:40", "2026-12-12T20:40:00+08:00", "NEOM", "Al Taawon", "Thmanyah 1", "Thmanyah", null],
-            ["Saturday, 12 December 2026", "22:25", "2026-12-12T22:25:00+08:00", "Al Ittifaq", "Al Hazm", "Thmanyah 2", "Thmanyah", null],
-            // Sunday, 13 December 2026
-            ["Sunday, 13 December 2026", "01:30", "2026-12-13T01:30:00+08:00", "Al Nassr", "Al Shabab", "Thmanyah 1", "Thmanyah", null],
-            // Tuesday, 15 December 2026
-            ["Tuesday, 15 December 2026", "22:50", "2026-12-15T22:50:00+08:00", "Al Hazm", "Al Quadisiya", "Thmanyah 1", "Thmanyah", null],
-            // Wednesday, 16 December 2026
-            ["Wednesday, 16 December 2026", "01:30", "2026-12-16T01:30:00+08:00", "Al-Ahli", "Al Ittifaq", "Thmanyah 1", "Thmanyah", null],
-            ["Wednesday, 16 December 2026", "22:30", "2026-12-16T22:30:00+08:00", "Al Fateh", "Al Kholood", "Thmanyah 1", "Thmanyah", null],
-            ["Wednesday, 16 December 2026", "22:45", "2026-12-16T22:45:00+08:00", "Al Shabab", "NEOM", "Thmanyah 2", "Thmanyah", null],
-            // Thursday, 17 December 2026
-            ["Thursday, 17 December 2026", "01:30", "2026-12-17T01:30:00+08:00", "Al-Fayha", "Al Nassr", "Thmanyah 1", "Thmanyah", null],
-            ["Thursday, 17 December 2026", "22:45", "2026-12-17T22:45:00+08:00", "Al Riyadh", "Al Ittihad", "Thmanyah 1", "Thmanyah", null],
-            // Friday, 18 December 2026
-            ["Friday, 18 December 2026", "01:30", "2026-12-18T01:30:00+08:00", "Al Hilal", "Abha", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 18 December 2026", "21:00", "2026-12-18T21:00:00+08:00", "Al Khaleej", "Diriyah", "Thmanyah 1", "Thmanyah", null],
-            // Saturday, 19 December 2026
-            ["Saturday, 19 December 2026", "01:30", "2026-12-19T01:30:00+08:00", "Al Taawon", "Al Faisaly", "Thmanyah 1", "Thmanyah", null],
-            // Monday, 21 December 2026
-            ["Monday, 21 December 2026", "22:45", "2026-12-21T22:45:00+08:00", "Al Riyadh", "Al Hilal", "Thmanyah 1", "Thmanyah", null],
-            // Tuesday, 22 December 2026
-            ["Tuesday, 22 December 2026", "01:30", "2026-12-22T01:30:00+08:00", "Al Ittihad", "Al Shabab", "Thmanyah 1", "Thmanyah", null],
-            // Thursday, 31 December 2026
-            ["Thursday, 31 December 2026", "21:10", "2026-12-31T21:10:00+08:00", "Al Ittifaq", "Al-Fayha", "Thmanyah 1", "Thmanyah", null],
-            ["Thursday, 31 December 2026", "23:10", "2026-12-31T23:10:00+08:00", "Al Kholood", "Al Hazm", "Thmanyah 2", "Thmanyah", null],
+
+        // [dateLabel, timeLabel, isoStart, home, away, competition, channel, channelDisplay, backupChannels[]]
+        const RAW_FIXTURES = [
+            // Saudi Super Cup
+            ["Thursday, 24 December 2026", "00:00", "2026-12-24T00:00:00+08:00", "Al Nassr", "Al-Ahli", "Saudi Super Cup", "Canal GOAT", "Canal GOAT", ["Thamanya 1 HEVC", "KTV Sport"]],
+
+            // Pro League - Thursday, 31 December 2026
+            ["Thursday, 31 December 2026", "21:10", "2026-12-31T21:10:00+08:00", "Al Ittifaq", "Al-Fayha", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Thursday, 31 December 2026", "23:10", "2026-12-31T23:10:00+08:00", "Al Kholood", "Al Hazm", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Friday, 1 January 2027
-            ["Friday, 1 January 2027", "01:30", "2027-01-01T01:30:00+08:00", "Al Ittihad", "Al Taawon", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 1 January 2027", "20:50", "2027-01-01T20:50:00+08:00", "Abha", "Al Fateh", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 1 January 2027", "22:00", "2027-01-01T22:00:00+08:00", "NEOM", "Al-Ahli", "Thmanyah 2", "Thmanyah", null],
+            ["Friday, 1 January 2027", "01:00", "2027-01-01T01:00:00+08:00", "Al Ittihad", "Al Taawon", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Friday, 1 January 2027", "20:50", "2027-01-01T20:50:00+08:00", "Abha", "Al Fateh", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Friday, 1 January 2027", "22:00", "2027-01-01T22:00:00+08:00", "NEOM", "Al-Ahli", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Saturday, 2 January 2027
-            ["Saturday, 2 January 2027", "01:30", "2027-01-02T01:30:00+08:00", "Al Nassr", "Al Hilal", "Thmanyah 1", "Thmanyah", null],
-            ["Saturday, 2 January 2027", "21:30", "2027-01-02T21:30:00+08:00", "Al Faisaly", "Al Riyadh", "Thmanyah 1", "Thmanyah", null],
-            ["Saturday, 2 January 2027", "22:55", "2027-01-02T22:55:00+08:00", "Diriyah", "Al Shabab", "Thmanyah 2", "Thmanyah", null],
+            ["Saturday, 2 January 2027", "00:30", "2027-01-02T00:30:00+08:00", "Al Nassr", "Al Hilal", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Saturday, 2 January 2027", "21:30", "2027-01-02T21:30:00+08:00", "Al Faisaly", "Al Riyadh", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Saturday, 2 January 2027", "22:55", "2027-01-02T22:55:00+08:00", "Diriyah", "Al Shabab", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Sunday, 3 January 2027
-            ["Sunday, 3 January 2027", "01:30", "2027-01-03T01:30:00+08:00", "Al Quadisiya", "Al Khaleej", "Thmanyah 1", "Thmanyah", null],
+            ["Sunday, 3 January 2027", "00:30", "2027-01-03T00:30:00+08:00", "Al Quadisiya", "Al Khaleej", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+
             // Thursday, 7 January 2027
-            ["Thursday, 7 January 2027", "21:35", "2027-01-07T21:35:00+08:00", "Al-Fayha", "NEOM", "Thmanyah 1", "Thmanyah", null],
-            ["Thursday, 7 January 2027", "23:10", "2027-01-07T23:10:00+08:00", "Al Kholood", "Al Ittihad", "Thmanyah 2", "Thmanyah", null],
+            ["Thursday, 7 January 2027", "21:35", "2027-01-07T21:35:00+08:00", "Al-Fayha", "NEOM", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Thursday, 7 January 2027", "23:10", "2027-01-07T23:10:00+08:00", "Al Kholood", "Al Ittihad", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Friday, 8 January 2027
-            ["Friday, 8 January 2027", "01:30", "2027-01-08T01:30:00+08:00", "Al Fateh", "Al Nassr", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 8 January 2027", "21:35", "2027-01-08T21:35:00+08:00", "Al Faisaly", "Al Hilal", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 8 January 2027", "22:45", "2027-01-08T22:45:00+08:00", "Al Khaleej", "Al Taawon", "Thmanyah 2", "Thmanyah", null],
+            ["Friday, 8 January 2027", "00:30", "2027-01-08T00:30:00+08:00", "Al Fateh", "Al Nassr", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Friday, 8 January 2027", "21:35", "2027-01-08T21:35:00+08:00", "Al Faisaly", "Al Hilal", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Friday, 8 January 2027", "22:45", "2027-01-08T22:45:00+08:00", "Al Khaleej", "Al Taawon", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Saturday, 9 January 2027
-            ["Saturday, 9 January 2027", "01:30", "2027-01-09T01:30:00+08:00", "Al-Ahli", "Diriyah", "Thmanyah 1", "Thmanyah", null],
-            ["Saturday, 9 January 2027", "20:30", "2027-01-09T20:30:00+08:00", "Al Hazm", "Abha", "Thmanyah 1", "Thmanyah", null],
-            ["Saturday, 9 January 2027", "23:00", "2027-01-09T23:00:00+08:00", "Al Riyadh", "Al Ittifaq", "Thmanyah 2", "Thmanyah", null],
+            ["Saturday, 9 January 2027", "01:00", "2027-01-09T01:00:00+08:00", "Al-Ahli", "Diriyah", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Saturday, 9 January 2027", "20:30", "2027-01-09T20:30:00+08:00", "Al Hazm", "Abha", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Saturday, 9 January 2027", "23:00", "2027-01-09T23:00:00+08:00", "Al Riyadh", "Al Ittifaq", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Sunday, 10 January 2027
-            ["Sunday, 10 January 2027", "01:30", "2027-01-10T01:30:00+08:00", "Al Quadisiya", "Al Shabab", "Thmanyah 1", "Thmanyah", null],
+            ["Sunday, 10 January 2027", "00:30", "2027-01-10T00:30:00+08:00", "Al Quadisiya", "Al Shabab", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+
             // Thursday, 14 January 2027
-            ["Thursday, 14 January 2027", "21:00", "2027-01-14T21:00:00+08:00", "Abha", "Al-Ahli", "Thmanyah 1", "Thmanyah", null],
-            ["Thursday, 14 January 2027", "23:05", "2027-01-14T23:05:00+08:00", "Al Shabab", "Al Khaleej", "Thmanyah 2", "Thmanyah", null],
+            ["Thursday, 14 January 2027", "21:00", "2027-01-14T21:00:00+08:00", "Abha", "Al-Ahli", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Thursday, 14 January 2027", "23:05", "2027-01-14T23:05:00+08:00", "Al Shabab", "Al Khaleej", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Friday, 15 January 2027
-            ["Friday, 15 January 2027", "01:30", "2027-01-15T01:30:00+08:00", "Al Ittifaq", "Al Fateh", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 15 January 2027", "20:40", "2027-01-15T20:40:00+08:00", "Al Taawon", "Al Kholood", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 15 January 2027", "23:05", "2027-01-15T23:05:00+08:00", "Al Nassr", "Al Riyadh", "Thmanyah 2", "Thmanyah", null],
+            ["Friday, 15 January 2027", "00:30", "2027-01-15T00:30:00+08:00", "Al Ittifaq", "Al Fateh", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Friday, 15 January 2027", "20:40", "2027-01-15T20:40:00+08:00", "Al Taawon", "Al Kholood", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Friday, 15 January 2027", "23:05", "2027-01-15T23:05:00+08:00", "Al Nassr", "Al Riyadh", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Saturday, 16 January 2027
-            ["Saturday, 16 January 2027", "01:30", "2027-01-16T01:30:00+08:00", "Al Ittihad", "Al Quadisiya", "Thmanyah 1", "Thmanyah", null],
-            ["Saturday, 16 January 2027", "21:00", "2027-01-16T21:00:00+08:00", "NEOM", "Al Faisaly", "Thmanyah 1", "Thmanyah", null],
-            ["Saturday, 16 January 2027", "23:05", "2027-01-16T23:05:00+08:00", "Diriyah", "Al Hazm", "Thmanyah 2", "Thmanyah", null],
+            ["Saturday, 16 January 2027", "01:00", "2027-01-16T01:00:00+08:00", "Al Ittihad", "Al Quadisiya", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Saturday, 16 January 2027", "21:00", "2027-01-16T21:00:00+08:00", "NEOM", "Al Faisaly", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Saturday, 16 January 2027", "23:05", "2027-01-16T23:05:00+08:00", "Diriyah", "Al Hazm", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Sunday, 17 January 2027
-            ["Sunday, 17 January 2027", "01:30", "2027-01-17T01:30:00+08:00", "Al Hilal", "Al-Fayha", "Thmanyah 1", "Thmanyah", null],
+            ["Sunday, 17 January 2027", "00:30", "2027-01-17T00:30:00+08:00", "Al Hilal", "Al-Fayha", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+
             // Thursday, 21 January 2027
-            ["Thursday, 21 January 2027", "22:55", "2027-01-21T22:55:00+08:00", "Al Khaleej", "Abha", "Thmanyah 1", "Thmanyah", null],
-            ["Thursday, 21 January 2027", "23:00", "2027-01-21T23:00:00+08:00", "Al Fateh", "Al Faisaly", "Thmanyah 2", "Thmanyah", null],
+            ["Thursday, 21 January 2027", "22:55", "2027-01-21T22:55:00+08:00", "Al Khaleej", "Abha", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Thursday, 21 January 2027", "23:00", "2027-01-21T23:00:00+08:00", "Al Fateh", "Al Faisaly", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Friday, 22 January 2027
-            ["Friday, 22 January 2027", "01:30", "2027-01-22T01:30:00+08:00", "Al Nassr", "Al Ittifaq", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 22 January 2027", "20:40", "2027-01-22T20:40:00+08:00", "Al-Fayha", "Al Taawon", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 22 January 2027", "23:20", "2027-01-22T23:20:00+08:00", "Al Hazm", "Al Ittihad", "Thmanyah 2", "Thmanyah", null],
+            ["Friday, 22 January 2027", "00:30", "2027-01-22T00:30:00+08:00", "Al Nassr", "Al Ittifaq", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Friday, 22 January 2027", "20:40", "2027-01-22T20:40:00+08:00", "Al-Fayha", "Al Taawon", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Friday, 22 January 2027", "23:20", "2027-01-22T23:20:00+08:00", "Al Hazm", "Al Ittihad", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Saturday, 23 January 2027
-            ["Saturday, 23 January 2027", "01:30", "2027-01-23T01:30:00+08:00", "Al-Ahli", "Al Hilal", "Thmanyah 1", "Thmanyah", null],
-            ["Saturday, 23 January 2027", "20:40", "2027-01-23T20:40:00+08:00", "Al Kholood", "Diriyah", "Thmanyah 1", "Thmanyah", null],
-            ["Saturday, 23 January 2027", "23:10", "2027-01-23T23:10:00+08:00", "Al Riyadh", "Al Shabab", "Thmanyah 2", "Thmanyah", null],
+            ["Saturday, 23 January 2027", "01:00", "2027-01-23T01:00:00+08:00", "Al-Ahli", "Al Hilal", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Saturday, 23 January 2027", "20:40", "2027-01-23T20:40:00+08:00", "Al Kholood", "Diriyah", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Saturday, 23 January 2027", "23:10", "2027-01-23T23:10:00+08:00", "Al Riyadh", "Al Shabab", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Sunday, 24 January 2027
-            ["Sunday, 24 January 2027", "01:30", "2027-01-24T01:30:00+08:00", "Al Quadisiya", "NEOM", "Thmanyah 1", "Thmanyah", null],
+            ["Sunday, 24 January 2027", "00:30", "2027-01-24T00:30:00+08:00", "Al Quadisiya", "NEOM", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+
             // Thursday, 28 January 2027
-            ["Thursday, 28 January 2027", "20:40", "2027-01-28T20:40:00+08:00", "Al Faisaly", "Al Quadisiya", "Thmanyah 1", "Thmanyah", null],
-            ["Thursday, 28 January 2027", "23:15", "2027-01-28T23:15:00+08:00", "Al Hilal", "Al Khaleej", "Thmanyah 2", "Thmanyah", null],
+            ["Thursday, 28 January 2027", "20:40", "2027-01-28T20:40:00+08:00", "Al Faisaly", "Al Quadisiya", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Thursday, 28 January 2027", "23:15", "2027-01-28T23:15:00+08:00", "Al Hilal", "Al Khaleej", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Friday, 29 January 2027
-            ["Friday, 29 January 2027", "01:30", "2027-01-29T01:30:00+08:00", "Al-Ahli", "Al Kholood", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 29 January 2027", "20:40", "2027-01-29T20:40:00+08:00", "Al Taawon", "Al Nassr", "Thmanyah 1", "Thmanyah", null],
-            ["Friday, 29 January 2027", "23:15", "2027-01-29T23:15:00+08:00", "Al Shabab", "Al Hazm", "Thmanyah 2", "Thmanyah", null],
+            ["Friday, 29 January 2027", "01:00", "2027-01-29T01:00:00+08:00", "Al-Ahli", "Al Kholood", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Friday, 29 January 2027", "20:40", "2027-01-29T20:40:00+08:00", "Al Taawon", "Al Nassr", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Friday, 29 January 2027", "23:15", "2027-01-29T23:15:00+08:00", "Al Shabab", "Al Hazm", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Saturday, 30 January 2027
-            ["Saturday, 30 January 2027", "01:30", "2027-01-30T01:30:00+08:00", "Al Ittihad", "Al Fateh", "Thmanyah 1", "Thmanyah", null],
-            ["Saturday, 30 January 2027", "21:15", "2027-01-30T21:15:00+08:00", "NEOM", "Al Riyadh", "Thmanyah 1", "Thmanyah", null],
-            ["Saturday, 30 January 2027", "22:15", "2027-01-30T22:15:00+08:00", "Abha", "Al-Fayha", "Thmanyah 2", "Thmanyah", null],
+            ["Saturday, 30 January 2027", "01:00", "2027-01-30T01:00:00+08:00", "Al Ittihad", "Al Fateh", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Saturday, 30 January 2027", "21:15", "2027-01-30T21:15:00+08:00", "NEOM", "Al Riyadh", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []],
+            ["Saturday, 30 January 2027", "22:15", "2027-01-30T22:15:00+08:00", "Abha", "Al-Fayha", "Pro League", "Thamanya 2 HEVC", "Thmanyah", []],
+
             // Sunday, 31 January 2027
-            ["Sunday, 31 January 2027", "01:30", "2027-01-31T01:30:00+08:00", "Diriyah", "Al Ittifaq", "Thmanyah 1", "Thmanyah", null]
+            ["Sunday, 31 January 2027", "00:30", "2027-01-31T00:30:00+08:00", "Diriyah", "Al Ittifaq", "Pro League", "Thamanya 1 HEVC", "Thmanyah", []]
         ];
 
-        // Saudi Pro League Schedule Data (Sorted chronologically in GMT+8)
-        const MATCHES = RAW_SPL_FIXTURES.map((item, idx) => {
-            const [dateLabel, timeLabel, isoStart, home, away, channel, channelDisplay, backupChannel] = item;
-            const isFeatured = BIG_CLUBS.includes(home) || BIG_CLUBS.includes(away);
+        const MATCHES = RAW_FIXTURES.map((item, idx) => {
+            const [dateLabel, timeLabel, isoStart, home, away, competition, channel, channelDisplay, backupChannels] = item;
+            const isFeatured = competition === "Saudi Super Cup" || BIG_CLUBS.includes(home) || BIG_CLUBS.includes(away);
             return {
                 id: idx + 1,
                 dateLabel,
@@ -470,18 +437,17 @@
                 away,
                 homeBadge: "⚽",
                 awayBadge: "⚽",
-                competition: "Roshn Saudi Pro League",
+                competition,
                 channel,
                 channelDisplay,
-                backupChannel,
+                backupChannels: backupChannels || [],
                 isFeatured
             };
         });
 
-        let currentChannelKey = "Thmanyah 1";
+        let currentChannelKey = "Canal GOAT";
         let currentFilter = "ALL";
 
-        // Initialize Video.js Player
         const player = videojs('main-player', {
             autoplay: true,
             controls: true,
@@ -496,7 +462,6 @@
             }
         });
 
-        // Render Channel Switcher Buttons Dynamically
         function renderChannelButtons() {
             const grid = document.getElementById('channel-buttons-grid');
             const keys = Object.keys(CHANNELS);
@@ -550,17 +515,18 @@
             }).join('');
         }
 
-        // Render Filter Tabs Dynamically
         function renderFilterTabs() {
             const tabContainer = document.getElementById('filter-tabs');
             const filterOptions = [
-                { id: 'ALL', label: 'All SPL Matches' },
+                { id: 'ALL', label: 'All Matches' },
+                { id: 'SUPER_CUP', label: '🏆 Super Cup' },
                 { id: 'FEATURED', label: '⭐ Big Matches' },
                 { id: 'Al Hilal', label: 'Al Hilal' },
                 { id: 'Al Nassr', label: 'Al Nassr' },
                 { id: 'Al Ittihad', label: 'Al Ittihad' },
                 { id: 'Al-Ahli', label: 'Al-Ahli' },
-                { id: 'Fox Sports 2', label: 'Fox Sports 2' }
+                { id: 'Canal GOAT', label: 'Canal GOAT' },
+                { id: 'KTV Sport', label: 'KTV Sport' }
             ];
 
             tabContainer.innerHTML = filterOptions.map(opt => {
@@ -572,14 +538,12 @@
             }).join('');
         }
 
-        // Switch Channel Stream & Update UI
         function selectChannel(channelKey, scrollToPlayer = false) {
             const channelObj = CHANNELS[channelKey];
             if (!channelObj) return;
 
             currentChannelKey = channelKey;
 
-            // Update Video.js source
             player.src({
                 src: channelObj.url,
                 type: 'application/x-mpegURL'
@@ -589,13 +553,9 @@
                 console.log("Autoplay waiting for user interaction:", err);
             });
 
-            // Update "Now Playing" label
             document.getElementById('now-playing-label').textContent = channelObj.name;
-
-            // Re-render Channel Buttons to reflect active state
             renderChannelButtons();
 
-            // Show subtle feedback toast
             const toast = document.getElementById('player-toast');
             const toastText = document.getElementById('player-toast-text');
             toastText.innerHTML = `<i class="fas fa-satellite-dish mr-1.5"></i> Tuned in to <strong>${channelObj.name}</strong>`;
@@ -610,30 +570,30 @@
             selectChannel(currentChannelKey, false);
         }
 
-        // Filter Schedule
         function filterSchedule(filterValue) {
             currentFilter = filterValue;
             renderFilterTabs();
             renderSchedule();
         }
 
-        // Render Schedule Cards
         function renderSchedule() {
             const container = document.getElementById('schedule-list');
             let filteredMatches = MATCHES;
 
-            if (currentFilter === 'FEATURED') {
+            if (currentFilter === 'SUPER_CUP') {
+                filteredMatches = MATCHES.filter(m => m.competition === 'Saudi Super Cup');
+            } else if (currentFilter === 'FEATURED') {
                 filteredMatches = MATCHES.filter(m => m.isFeatured);
-            } else if (currentFilter === 'Fox Sports 2') {
-                filteredMatches = MATCHES.filter(m => m.channel === 'Fox Sports 2' || m.backupChannel === 'Fox Sports 2');
+            } else if (currentFilter === 'Canal GOAT' || currentFilter === 'KTV Sport') {
+                filteredMatches = MATCHES.filter(m => m.channel === currentFilter || m.backupChannels.includes(currentFilter));
             } else if (currentFilter !== 'ALL') {
                 filteredMatches = MATCHES.filter(m => m.home === currentFilter || m.away === currentFilter);
             }
 
-            document.getElementById('match-count-badge').textContent = `${filteredMatches.length} ${filteredMatches.length === 1 ? 'Match' : 'SPL Matches'}`;
+            document.getElementById('match-count-badge').textContent = `${filteredMatches.length} ${filteredMatches.length === 1 ? 'Match' : 'Matches'}`;
 
             if (filteredMatches.length === 0) {
-                container.innerHTML = `<div class="text-center py-8 text-gray-400 text-xs">No SPL matches scheduled for this filter.</div>`;
+                container.innerHTML = `<div class="text-center py-8 text-gray-400 text-xs">No matches scheduled for this filter.</div>`;
                 return;
             }
 
@@ -652,21 +612,23 @@
                     statusTag = `<span class="text-[10px] font-semibold bg-gray-800 text-gray-500 px-2 py-0.5 rounded">FT • ${match.timeLabel}</span>`;
                 }
 
-                const compBadge = match.isFeatured
-                    ? `<span class="text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full"><i class="fas fa-star text-[9px] text-yellow-400 mr-1"></i>ROSHN SPL</span>`
-                    : `<span class="text-[10px] font-medium text-gray-400">${match.competition}</span>`;
+                const compBadge = match.competition === 'Saudi Super Cup'
+                    ? `<span class="text-[10px] font-extrabold bg-yellow-500/20 text-yellow-300 border border-yellow-500/40 px-2 py-0.5 rounded-full"><i class="fas fa-trophy text-[9px] text-yellow-400 mr-1"></i>SUPER CUP</span>`
+                    : match.isFeatured
+                        ? `<span class="text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 px-2 py-0.5 rounded-full"><i class="fas fa-star text-[9px] text-yellow-400 mr-1"></i>PRO LEAGUE</span>`
+                        : `<span class="text-[10px] font-medium text-gray-400">${match.competition}</span>`;
 
                 const cardStyle = match.isFeatured ? 'big-match-highlight' : 'glass-card';
                 const btnStyle = 'bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-extrabold';
 
-                const backupBtn = match.backupChannel
-                    ? `<button type="button"
-                               onclick="selectChannel('${match.backupChannel}', true)"
-                               class="bg-gray-800 hover:bg-gray-700 text-gray-300 border border-gray-700 text-[10px] font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer"
-                               title="Watch on ${match.backupChannel}">
-                           ${match.backupChannel}
-                       </button>`
-                    : '';
+                const backupBtns = match.backupChannels.map(chKey => `
+                    <button type="button"
+                            onclick="selectChannel('${chKey}', true)"
+                            class="bg-gray-800 hover:bg-gray-700 text-gray-300 border border-gray-700 text-[10px] font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer"
+                            title="Watch on ${chKey}">
+                        ${chKey}
+                    </button>
+                `).join('');
 
                 return `
                     <div class="${cardStyle} rounded-xl p-3.5 relative">
@@ -689,14 +651,14 @@
 
                         <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 mt-2 border-t border-white/10">
                             <div>${compBadge}</div>
-                            <div class="flex items-center gap-1.5">
+                            <div class="flex flex-wrap items-center gap-1.5">
                                 <button type="button"
                                         onclick="selectChannel('${match.channel}', true)"
                                         class="${btnStyle} text-[11px] px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 cursor-pointer">
                                     <i class="fas fa-play-circle"></i>
                                     <span>${match.channelDisplay}</span>
                                 </button>
-                                ${backupBtn}
+                                ${backupBtns}
                             </div>
                         </div>
                     </div>
@@ -704,7 +666,6 @@
             }).join('');
         }
 
-        // Dynamic Next / Live Match Banner & Countdown
         function updateHeroMatchStatus() {
             const now = new Date().getTime();
             const badgeEl = document.getElementById('status-badge');
@@ -751,14 +712,14 @@
                 countdownEl.className = "font-mono font-bold text-yellow-400 bg-yellow-500/10 px-2 py-0.5 rounded border border-yellow-500/20";
             } else {
                 badgeEl.innerHTML = `<i class="fas fa-check-circle"></i> ROUND COMPLETED`;
+                badgeEl.className = "text-emerald-400 flex items-center gap-1.5";
                 channelEl.textContent = "SPL Watch";
-                titleEl.textContent = "All Scheduled SPL Matches Concluded";
+                titleEl.textContent = "All Scheduled Matches Concluded";
                 timeEl.textContent = "Stay tuned for next matchweek";
                 countdownEl.textContent = "ENDED";
             }
         }
 
-        // Initial Render & Timers
         renderChannelButtons();
         renderFilterTabs();
         renderSchedule();
