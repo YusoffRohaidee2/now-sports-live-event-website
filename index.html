@@ -224,6 +224,22 @@
                         <source src="https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/12b1b2de9b3b40389cdb65c61e899848/playlist.m3u8" type="application/x-mpegURL">
                         Your browser does not support HLS video playback.
                     </video>
+
+                    <!-- KTV Sport 720p / 1080p Quality Overlay inside Video.js -->
+                    <div id="ktv-quality-bar" class="hidden absolute top-3 right-3 z-30 flex items-center gap-1 bg-gray-950/90 backdrop-blur-md border border-emerald-500/40 p-1 rounded-lg shadow-xl">
+                        <button type="button"
+                                id="ktv-btn-720p"
+                                onclick="selectChannel('KTV Sport', false, '720p')"
+                                class="px-2.5 py-1 rounded-md text-[11px] font-extrabold transition cursor-pointer bg-emerald-500 text-gray-950">
+                            720p
+                        </button>
+                        <button type="button"
+                                id="ktv-btn-1080p"
+                                onclick="selectChannel('KTV Sport', false, '1080p')"
+                                class="px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer text-gray-300 hover:text-white hover:bg-gray-800">
+                            1080p
+                        </button>
+                    </div>
                 </div>
 
                 <!-- Stream Notification Message Box -->
@@ -297,8 +313,12 @@
             },
             "KTV Sport": {
                 name: "KTV Sport",
-                subtitle: "Kuwait Sports Broadcast",
-                url: "https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist.m3u8"
+                subtitle: "Kuwait Sports Broadcast (720p / 1080p)",
+                defaultQuality: "720p",
+                qualities: {
+                    "720p": "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist_b2500000_t64NzIwcA==.m3u8",
+                    "1080p": "https://bluesky-proxy.joseph-yusoff.workers.dev/?url=https://kwtspta.cdn.mangomolo.com/sp/smil:sp.stream.smil/chunklist_b3500000_t64MTA4MHA=.m3u8"
+                }
             },
             "Thamanya 1 HEVC": {
                 name: "Thamanya 1 HEVC",
@@ -447,6 +467,9 @@
 
         let currentChannelKey = "Canal GOAT";
         let currentFilter = "ALL";
+        const currentQualityByChannel = {
+            "KTV Sport": "720p"
+        };
 
         const player = videojs('main-player', {
             autoplay: true,
@@ -462,6 +485,48 @@
             }
         });
 
+        function getChannelStreamUrl(channelKey, qualityKey = null) {
+            const ch = CHANNELS[channelKey];
+            if (!ch) return null;
+            if (ch.qualities) {
+                const chosen = qualityKey || currentQualityByChannel[channelKey] || ch.defaultQuality || Object.keys(ch.qualities)[0];
+                return {
+                    quality: chosen,
+                    url: ch.qualities[chosen]
+                };
+            }
+            return {
+                quality: null,
+                url: ch.url
+            };
+        }
+
+        function updateQualitySwitcherUI() {
+            const bar = document.getElementById('ktv-quality-bar');
+            const badge = document.getElementById('stream-quality-badge');
+
+            if (currentChannelKey === "KTV Sport") {
+                const activeQ = currentQualityByChannel["KTV Sport"] || "720p";
+                bar.classList.remove('hidden');
+
+                const btn720 = document.getElementById('ktv-btn-720p');
+                const btn1080 = document.getElementById('ktv-btn-1080p');
+
+                if (activeQ === "720p") {
+                    btn720.className = "px-2.5 py-1 rounded-md text-[11px] font-extrabold transition cursor-pointer bg-emerald-500 text-gray-950";
+                    btn1080.className = "px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer text-gray-300 hover:text-white hover:bg-gray-800";
+                } else {
+                    btn1080.className = "px-2.5 py-1 rounded-md text-[11px] font-extrabold transition cursor-pointer bg-emerald-500 text-gray-950";
+                    btn720.className = "px-2.5 py-1 rounded-md text-[11px] font-bold transition cursor-pointer text-gray-300 hover:text-white hover:bg-gray-800";
+                }
+
+                badge.innerHTML = `<i class="fas fa-signal text-emerald-400 mr-1"></i> HLS ${activeQ}`;
+            } else {
+                bar.classList.add('hidden');
+                badge.innerHTML = `<i class="fas fa-signal text-emerald-400 mr-1"></i> HLS HD Stream`;
+            }
+        }
+
         function renderChannelButtons() {
             const grid = document.getElementById('channel-buttons-grid');
             const keys = Object.keys(CHANNELS);
@@ -470,6 +535,9 @@
             grid.innerHTML = keys.map((key, idx) => {
                 const ch = CHANNELS[key];
                 const isActive = key === currentChannelKey;
+                const activeQualityText = ch.qualities
+                    ? ` • ${currentQualityByChannel[key] || ch.defaultQuality || '720p'}`
+                    : '';
 
                 if (isActive) {
                     return `
@@ -482,7 +550,7 @@
                                     <i class="fas fa-play"></i>
                                 </div>
                                 <div class="truncate">
-                                    <div class="font-bold text-xs sm:text-sm text-white truncate">📺 ${ch.name}</div>
+                                    <div class="font-bold text-xs sm:text-sm text-white truncate">📺 ${ch.name}${activeQualityText}</div>
                                     <div class="text-[11px] text-emerald-300 truncate">${ch.subtitle}</div>
                                 </div>
                             </div>
@@ -538,14 +606,21 @@
             }).join('');
         }
 
-        function selectChannel(channelKey, scrollToPlayer = false) {
+        function selectChannel(channelKey, scrollToPlayer = false, qualityKey = null) {
             const channelObj = CHANNELS[channelKey];
             if (!channelObj) return;
 
             currentChannelKey = channelKey;
 
+            const streamInfo = getChannelStreamUrl(channelKey, qualityKey);
+            if (!streamInfo || !streamInfo.url) return;
+
+            if (streamInfo.quality) {
+                currentQualityByChannel[channelKey] = streamInfo.quality;
+            }
+
             player.src({
-                src: channelObj.url,
+                src: streamInfo.url,
                 type: 'application/x-mpegURL'
             });
             player.load();
@@ -553,12 +628,18 @@
                 console.log("Autoplay waiting for user interaction:", err);
             });
 
-            document.getElementById('now-playing-label').textContent = channelObj.name;
+            document.getElementById('now-playing-label').textContent = streamInfo.quality
+                ? `${channelObj.name} (${streamInfo.quality})`
+                : channelObj.name;
+
+            updateQualitySwitcherUI();
             renderChannelButtons();
 
             const toast = document.getElementById('player-toast');
             const toastText = document.getElementById('player-toast-text');
-            toastText.innerHTML = `<i class="fas fa-satellite-dish mr-1.5"></i> Tuned in to <strong>${channelObj.name}</strong>`;
+            toastText.innerHTML = streamInfo.quality
+                ? `<i class="fas fa-satellite-dish mr-1.5"></i> Tuned in to <strong>${channelObj.name}</strong> (${streamInfo.quality})`
+                : `<i class="fas fa-satellite-dish mr-1.5"></i> Tuned in to <strong>${channelObj.name}</strong>`;
             toast.classList.remove('hidden');
 
             if (scrollToPlayer) {
@@ -567,7 +648,8 @@
         }
 
         function reloadCurrentStream() {
-            selectChannel(currentChannelKey, false);
+            const activeQ = currentQualityByChannel[currentChannelKey] || null;
+            selectChannel(currentChannelKey, false, activeQ);
         }
 
         function filterSchedule(filterValue) {
@@ -720,6 +802,7 @@
             }
         }
 
+        updateQualitySwitcherUI();
         renderChannelButtons();
         renderFilterTabs();
         renderSchedule();
